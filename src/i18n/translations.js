@@ -56,6 +56,10 @@ export const translations = {
     recentActivity: "Recent Activity",
     viewAll: "View All",
     acres: "acres",
+    weather: "Weather",
+    reports: "Reports",
+    weather: "Weather",
+    reports: "Reports",
   },
   ta: {
     appName: "ஃபார்ம்மேட்",
@@ -114,6 +118,10 @@ export const translations = {
     recentActivity: "சமீபத்திய செயல்பாடு",
     viewAll: "அனைத்தும் பார்",
     acres: "ஏக்கர்",
+    weather: "வானிலை",
+    reports: "அறிக்கைகள்",
+    weather: "வானிலை",
+    reports: "அறிக்கை",
   },
   hi: {
     appName: "फार्ममेट",
@@ -172,6 +180,10 @@ export const translations = {
     recentActivity: "हाल की गतिविधि",
     viewAll: "सभी देखें",
     acres: "एकड़",
+    weather: "मौसम",
+    reports: "रिपोर्ट",
+    weather: "मौसम",
+    reports: "रिपोर्ट",
   },
   te: {
     appName: "ఫార్మ్‌మేట్",
@@ -230,6 +242,10 @@ export const translations = {
     recentActivity: "ఇటీవలి కార్యకలాపం",
     viewAll: "అన్నీ చూడు",
     acres: "ఎకరాలు",
+    weather: "వాతావరణం",
+    reports: "నివేదికలు",
+    weather: "వాతావరణం",
+    reports: "నివేదిక",
   },
   kn: {
     appName: "ಫಾರ್ಮ್‌ಮೇಟ್",
@@ -288,6 +304,10 @@ export const translations = {
     recentActivity: "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ",
     viewAll: "ಎಲ್ಲಾ ನೋಡಿ",
     acres: "ಎಕರೆ",
+    weather: "ಹವಾಮಾನ",
+    reports: "ವರದಿಗಳು",
+    weather: "ಹವಾಮಾನ",
+    reports: "ವರದಿ",
   },
   ml: {
     appName: "ഫാർംമേറ്റ്",
@@ -346,6 +366,10 @@ export const translations = {
     recentActivity: "സമീപകാല പ്രവർത്തനം",
     viewAll: "എല്ലാം കാണുക",
     acres: "ഏക്കർ",
+    weather: "കാലാവസ്ഥ",
+    reports: "റിപ്പോർട്ടുകൾ",
+    weather: "കാലാവസ്ഥ",
+    reports: "റിപ്പോർട്ട്",
   },
 };
 
@@ -362,3 +386,16 @@ export const useTranslation = (lang = "en") => {
   const t = (key) => translations[lang]?.[key] || translations["en"][key] || key;
   return { t };
 };
+
+// Phase 4 additions
+Object.keys(translations).forEach(lang => {
+  const p4 = {
+    en: { reports: "Reports", weather: "Weather", logout: "Logout", profile: "Profile" },
+    ta: { reports: "அறிக்கைகள்", weather: "வானிலை", logout: "வெளியேறு", profile: "சுயவிவரம்" },
+    hi: { reports: "रिपोर्ट", weather: "मौसम", logout: "लॉग आउट", profile: "प्रोफ़ाइल" },
+    te: { reports: "నివేదికలు", weather: "వాతావరణం", logout: "లాగ్ అవుట్", profile: "ప్రొఫైల్" },
+    kn: { reports: "ವರದಿಗಳು", weather: "ಹವಾಮಾನ", logout: "ಲಾಗ್ ಔಟ್", profile: "ಪ್ರೊಫೈಲ್" },
+    ml: { reports: "റിപ്പോർട്ടുകൾ", weather: "കാലാവസ്ഥ", logout: "ലോഗ് ഔട്ട്", profile: "പ്രൊഫൈൽ" },
+  };
+  Object.assign(translations[lang], p4[lang] || p4.en);
+});

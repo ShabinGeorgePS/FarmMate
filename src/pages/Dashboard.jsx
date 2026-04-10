@@ -1,6 +1,7 @@
 import React from "react";
 import useFieldStore from "../store/fieldStore";
 import { useTranslation } from "../i18n/translations";
+import WeatherWidget from "../components/WeatherWidget";
 
 const StatCard = ({ icon, label, value, color }) => (
   <div className="stat-card" style={{ borderTopColor: color }}>
@@ -130,6 +131,7 @@ const Dashboard = ({ onNavigate }) => {
         </>
       )}
 
+      <WeatherWidget compact />
       {fields.length === 0 && (
         <div className="empty-state">
           <div className="empty-state__icon">🌱</div>

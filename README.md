@@ -19,16 +19,27 @@ AI-powered farm management app for Indian farmers. Built with React + Vite + Zus
 
 ## 🚀 Getting Started (Web)
 
+### 1. Start the Frontend
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Run development server
 npm run dev
-
-# 3. Open in browser
-http://localhost:5173
+# Opens at http://localhost:5173
 ```
+
+### 2. Start the Backend Proxy (required for AI Crop Scan)
+```bash
+cd server
+cp .env.example .env
+# Edit .env and paste your Anthropic API key
+# Get key from: https://console.anthropic.com/
+
+npm install
+npm run dev
+# Runs at http://localhost:3001
+```
+
+> **Why a proxy?** Browsers block direct calls to the Anthropic API (CORS policy).
+> The proxy server forwards requests securely from the backend.
 
 ---
 
